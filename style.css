@@ -1,0 +1,1035 @@
+/* ==========================================
+   RESET
+========================================== */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+    background: #fff7fa;
+    color: #444;
+    line-height: 1.7;
+    position: relative;
+}
+
+/* ==========================================
+   VARIÁVEIS
+========================================== */
+:root {
+    --pink-50: #fff7fa;
+    --pink-100: #ffe7f0;
+    --pink-200: #ffd4e5;
+    --pink-300: #ffbdd7;
+    --pink-400: #ff95bc;
+    --pink-500: #ff6aa3;
+    --pink-600: #ff4f8f;
+    --pink-700: #ef3378;
+    --gold: #ffd38c;
+    --white: #ffffff;
+    --dark: #1f1f1f;
+    --shadow-soft: 0 10px 30px rgba(0, 0, 0, .08);
+    --shadow-strong: 0 20px 60px rgba(0, 0, 0, .15);
+}
+
+/* ==========================================
+   SCROLLBAR
+========================================== */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--pink-100);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--pink-500);
+    border-radius: 50px;
+}
+
+/* ==========================================
+   SELECTION
+========================================== */
+::selection {
+    background: var(--pink-500);
+    color: white;
+}
+
+/* ==========================================
+   CONTAINER GLOBAL
+========================================== */
+.container {
+    width: min(1200px, 92%);
+    margin: 0 auto;
+}
+
+/* ==========================================
+   LOADER
+========================================== */
+#loader {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at center, #ffe4ee, #ffc7db);
+    z-index: 99999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all .8s ease;
+}
+
+.loader-content {
+    text-align: center;
+}
+
+.loader-heart {
+    font-size: 4rem;
+    animation: pulse 1.5s infinite;
+}
+
+.loader-content h2 {
+    margin-top: 20px;
+    color: var(--pink-700);
+    font-weight: 500;
+    letter-spacing: 1px;
+}
+
+/* ==========================================
+   INTRO CINEMATOGRÁFICA
+========================================== */
+#intro {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: linear-gradient(180deg, #0f0f0f, #1d1d1d);
+}
+
+.intro-overlay {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle, rgba(255, 106, 163, .15), transparent 70%);
+}
+
+.intro-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 20px;
+}
+
+#typewriter {
+    color: white;
+    font-size: clamp(2rem, 5vw, 5rem);
+    font-weight: 300;
+    min-height: 120px;
+    letter-spacing: 2px;
+    text-shadow: 0 0 25px rgba(255, 255, 255, .2);
+}
+
+#typewriter::after {
+    content: "|";
+    animation: blink .8s infinite;
+}
+
+/* ==========================================
+   BOTÃO INICIAL
+========================================== */
+#startButton {
+    margin-top: 40px;
+    border: none;
+    cursor: pointer;
+    color: white;
+    padding: 18px 42px;
+    border-radius: 999px;
+    font-size: 1rem;
+    font-weight: 600;
+    background: linear-gradient(135deg, var(--pink-500), var(--pink-700));
+    box-shadow: 0 10px 30px rgba(255, 79, 143, .35);
+    transition: .4s;
+}
+
+#startButton:hover {
+    transform: translateY(-4px) scale(1.05);
+}
+
+/* ==========================================
+   HERO PRINCIPAL
+========================================== */
+#hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background: linear-gradient(135deg, #fff7fa, #ffe3ee);
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at top, rgba(255, 255, 255, .9), transparent 60%);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    width: min(900px, 90%);
+}
+
+.hero-content h1 {
+    font-family: 'Great Vibes', cursive;
+    color: var(--pink-600);
+    font-size: clamp(4rem, 10vw, 8rem);
+    line-height: 1;
+    margin-bottom: 10px;
+}
+
+.hero-content h2 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    color: var(--dark);
+    margin-bottom: 30px;
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    max-width: 700px;
+    margin: auto;
+    color: #555;
+}
+
+/* ==========================================
+   BOTÃO HERO
+========================================== */
+.scroll-button {
+    display: inline-block;
+    margin-top: 50px;
+    padding: 16px 36px;
+    text-decoration: none;
+    color: white;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--pink-500), var(--pink-700));
+    transition: .4s;
+    box-shadow: 0 10px 25px rgba(255, 79, 143, .25);
+}
+
+.scroll-button:hover {
+    transform: translateY(-4px);
+}
+
+/* ==========================================
+   PÉTALAS
+========================================== */
+#petals-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1000;
+    overflow: hidden;
+}
+
+/* ==========================================
+   PARTÍCULAS
+========================================== */
+#particles-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 900;
+}
+
+.particle {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .8);
+    filter: blur(2px);
+}
+
+/* ==========================================
+   ANIMAÇÕES
+========================================== */
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.15);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-15px);
+    }
+    100% {
+        transform: translateY(0);
+    }
+}
+
+/* ==========================================
+   CLASSES UTILITÁRIAS
+========================================== */
+.fade-in {
+    animation: fadeIn 1.2s ease forwards;
+}
+
+.glow {
+    text-shadow: 0 0 10px rgba(255, 255, 255, .5), 0 0 25px rgba(255, 255, 255, .3);
+}
+
+.floating {
+    animation: float 4s ease-in-out infinite;
+}
+
+/* ==========================================
+   SEÇÕES GERAIS
+========================================== */
+.section {
+    position: relative;
+    padding: 120px 0;
+    overflow: hidden;
+}
+
+.section h2 {
+    text-align: center;
+    margin-bottom: 60px;
+    font-size: clamp(2rem, 5vw, 4rem);
+    color: var(--pink-600);
+    font-family: 'Great Vibes', cursive;
+}
+
+.section p {
+    font-size: 1.1rem;
+    color: #555;
+}
+
+.section.dark {
+    background: linear-gradient(180deg, #1f1f1f, #111);
+    color: white;
+}
+
+.section.dark h2 {
+    color: white;
+}
+
+.section.dark p {
+    color: rgba(255, 255, 255, .85);
+}
+
+.section.pink {
+    background: linear-gradient(180deg, #fff3f8, #ffe6f0);
+}
+
+/* ==========================================
+   QUEM É VOCÊ
+========================================== */
+.featured-photo {
+    width: min(420px, 90%);
+    display: block;
+    margin: 0 auto 50px;
+    border-radius: 30px;
+    object-fit: cover;
+    box-shadow: 0 30px 70px rgba(0, 0, 0, .15);
+    transition: .6s;
+}
+
+.featured-photo:hover {
+    transform: scale(1.03) rotate(-1deg);
+}
+
+.message-block {
+    max-width: 900px;
+    margin: auto;
+    text-align: center;
+}
+
+.message-block p {
+    margin-bottom: 20px;
+    font-size: 1.25rem;
+    opacity: 0;
+    transform: translateY(30px);
+}
+
+/* ==========================================
+   CONTADOR
+========================================== */
+.counter-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.counter-card {
+    background: rgba(255, 255, 255, .08);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, .1);
+    border-radius: 30px;
+    padding: 40px 20px;
+    text-align: center;
+    transition: .4s;
+}
+
+.counter-card:hover {
+    transform: translateY(-8px);
+}
+
+.counter-card span {
+    display: block;
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--gold);
+}
+
+.counter-card small {
+    display: block;
+    margin-top: 10px;
+    font-size: 1rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.counter-message {
+    margin-top: 50px;
+    text-align: center;
+    font-size: 1.3rem;
+    max-width: 800px;
+    margin-inline: auto;
+}
+
+/* ==========================================
+   SLIDESHOW PREMIUM
+========================================== */
+.slideshow-container {
+    position: relative;
+    width: 100%;
+    max-width: 1200px;
+    height: 700px;
+    margin: auto;
+    border-radius: 30px;
+    overflow: hidden;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, .15);
+}
+
+.slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 1.8s ease;
+}
+
+.slide.active {
+    opacity: 1;
+    z-index: 5;
+}
+
+.slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    animation: kenBurns 12s ease infinite;
+}
+
+.caption {
+    position: absolute;
+    bottom: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    text-align: center;
+    color: white;
+    font-size: 1.6rem;
+    font-weight: 600;
+    text-shadow: 0 0 20px rgba(0, 0, 0, .8);
+}
+
+@keyframes kenBurns {
+    from {
+        transform: scale(1);
+    }
+    to {
+        transform: scale(1.15);
+    }
+}
+
+/* ==========================================
+   QUALIDADES
+========================================== */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 30px;
+}
+
+.card {
+    background: white;
+    border-radius: 30px;
+    padding: 40px 30px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, .08);
+    transition: .5s;
+    transform-style: preserve-3d;
+}
+
+.card:hover {
+    transform: translateY(-12px) rotateX(4deg) rotateY(-4deg);
+}
+
+.card h3 {
+    margin-top: 15px;
+    margin-bottom: 15px;
+    color: var(--pink-600);
+}
+
+.card p {
+    color: #666;
+}
+
+.card:hover {
+    box-shadow: 0 30px 80px rgba(255, 79, 143, .2);
+}
+
+/* ==========================================
+   NOVO CAPÍTULO
+========================================== */
+#novo-capitulo {
+    background: linear-gradient(180deg, #fff, #fff5f9);
+}
+
+.letter {
+    max-width: 900px;
+    margin: auto;
+    background: white;
+    padding: 60px;
+    border-radius: 30px;
+    box-shadow: 0 25px 70px rgba(0, 0, 0, .08);
+}
+
+.letter p {
+    margin-bottom: 20px;
+    font-size: 1.15rem;
+}
+
+.letter h3 {
+    text-align: center;
+    color: var(--pink-600);
+    margin: 40px 0;
+    font-size: 2rem;
+}
+
+/* ==========================================
+   PROMESSA
+========================================== */
+.promise-text {
+    text-align: center;
+    max-width: 900px;
+    margin: auto;
+}
+
+.promise-text p {
+    margin-bottom: 35px;
+    font-size: 2rem;
+    font-weight: 300;
+    opacity: 0;
+    transform: translateY(40px);
+}
+
+/* ==========================================
+   FAMÍLIA
+========================================== */
+#familia {
+    background: linear-gradient(180deg, #fff, #ffeff6);
+}
+
+#familia .container {
+    max-width: 900px;
+    text-align: center;
+}
+
+#familia p {
+    margin-bottom: 25px;
+    font-size: 1.4rem;
+}
+
+#familia p:nth-child(3),
+#familia p:nth-child(4),
+#familia p:nth-child(5) {
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--pink-600);
+}
+
+/* ==========================================
+   REVEAL ANIMATION
+========================================== */
+.reveal {
+    opacity: 0;
+    transform: translateY(60px);
+    transition: all 1.2s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ==========================================
+   DIVISOR DECORATIVO
+========================================== */
+.section::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 180px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--pink-400), transparent);
+}
+
+/* ==========================================
+   RESPONSIVO TABLET
+========================================== */
+@media (max-width: 992px) {
+    .slideshow-container {
+        height: 550px;
+    }
+    .letter {
+        padding: 40px;
+    }
+    .promise-text p {
+        font-size: 1.6rem;
+    }
+}
+
+/* ==========================================
+   RESPONSIVO CELULAR
+========================================== */
+@media (max-width: 768px) {
+    .section {
+        padding: 90px 0;
+    }
+    .slideshow-container {
+        height: 450px;
+        border-radius: 20px;
+    }
+    .caption {
+        font-size: 1.2rem;
+        bottom: 30px;
+    }
+    .letter {
+        padding: 30px 25px;
+    }
+    .counter-card span {
+        font-size: 2.2rem;
+    }
+    .promise-text p {
+        font-size: 1.3rem;
+    }
+    #familia p {
+        font-size: 1.15rem;
+    }
+    #familia p:nth-child(3),
+    #familia p:nth-child(4),
+    #familia p:nth-child(5) {
+        font-size: 1.5rem;
+    }
+}
+
+/* ==========================================
+   CARTA FINAL CINEMATOGRÁFICA
+========================================== */
+#carta-final {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    padding: 120px 20px;
+    background: radial-gradient(circle at center, #2b1b24 0%, #171717 60%, #0d0d0d 100%);
+}
+
+#carta-final::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle, rgba(255, 106, 163, .12), transparent 70%);
+    animation: glowPulse 8s infinite ease-in-out;
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0, 0, 0, .25), rgba(0, 0, 0, .6));
+}
+
+.final-content {
+    position: relative;
+    z-index: 5;
+    max-width: 1000px;
+    text-align: center;
+}
+
+.final-content h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(3rem, 7vw, 6rem);
+    color: white;
+    margin-bottom: 50px;
+}
+
+.final-letter {
+    background: rgba(255, 255, 255, .06);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, .08);
+    border-radius: 35px;
+    padding: 60px;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, .35);
+}
+
+.final-letter p {
+    color: rgba(255, 255, 255, .92);
+    margin-bottom: 25px;
+    font-size: 1.2rem;
+    line-height: 1.9;
+}
+
+.highlight {
+    color: #fff;
+    font-size: 1.7rem !important;
+    font-weight: 700;
+    text-shadow: 0 0 20px rgba(255, 255, 255, .25);
+}
+
+.final-content h3 {
+    margin-top: 60px;
+    color: rgba(255, 255, 255, .9);
+    font-weight: 400;
+    font-size: 1.4rem;
+}
+
+.final-content h1 {
+    font-family: 'Great Vibes', cursive;
+    color: var(--pink-400);
+    font-size: clamp(4rem, 8vw, 7rem);
+    margin-top: 20px;
+    text-shadow: 0 0 25px rgba(255, 106, 163, .4);
+}
+
+.final-content small {
+    display: block;
+    margin-top: 15px;
+    color: rgba(255, 255, 255, .65);
+    letter-spacing: 2px;
+}
+
+/* ==========================================
+   ESTRELAS
+========================================== */
+.star {
+    position: absolute;
+    border-radius: 50%;
+    background: white;
+    animation: twinkle linear infinite;
+}
+
+@keyframes twinkle {
+    0% {
+        opacity: .1;
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        opacity: .1;
+    }
+}
+
+/* ==========================================
+   BRILHOS FLUTUANTES
+========================================== */
+.sparkle {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: white;
+    box-shadow: 0 0 20px white, 0 0 40px white;
+    animation: sparkleFloat 8s linear infinite;
+}
+
+@keyframes sparkleFloat {
+    from {
+        transform: translateY(0);
+        opacity: 0;
+    }
+    20% {
+        opacity: 1;
+    }
+    80% {
+        opacity: 1;
+    }
+    to {
+        transform: translateY(-200px);
+        opacity: 0;
+    }
+}
+
+/* ==========================================
+   BOTÃO MÚSICA
+========================================== */
+#musicButton {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    width: 65px;
+    height: 65px;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 9999;
+    font-size: 1.6rem;
+    color: white;
+    background: linear-gradient(135deg, var(--pink-500), var(--pink-700));
+    box-shadow: 0 15px 35px rgba(255, 79, 143, .35);
+    transition: .4s;
+}
+
+#musicButton:hover {
+    transform: scale(1.1) rotate(10deg);
+}
+
+#musicButton.playing {
+    animation: musicPulse 2s infinite;
+}
+
+@keyframes musicPulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(255, 79, 143, .5);
+    }
+    70% {
+        box-shadow: 0 0 0 25px rgba(255, 79, 143, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(255, 79, 143, 0);
+    }
+}
+
+/* ==========================================
+   PÉTALA VISUAL
+========================================== */
+.petal {
+    position: fixed;
+    top: -50px;
+    pointer-events: none;
+    z-index: 1000;
+    opacity: .9;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    from {
+        transform: translateY(-100px) rotate(0deg);
+    }
+    to {
+        transform: translateY(120vh) rotate(720deg);
+    }
+}
+
+/* ==========================================
+   CORAÇÕES DE CLIQUE
+========================================== */
+.click-heart {
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    font-size: 1.4rem;
+}
+
+@keyframes explodeHeart {
+    from {
+        opacity: 1;
+        transform: translate(0, 0) scale(1);
+    }
+    to {
+        opacity: 0;
+        transform: translate(var(--x), var(--y)) scale(2);
+    }
+}
+
+/* ==========================================
+   FLORES SEGUINDO O DEDO
+========================================== */
+.cursor-flower {
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    font-size: 1rem;
+    animation: flowerFade 1s forwards;
+}
+
+@keyframes flowerFade {
+    from {
+        opacity: 1;
+        transform: scale(1);
+    }
+    to {
+        opacity: 0;
+        transform: scale(1.8);
+    }
+}
+
+/* ==========================================
+   EFEITOS DE ENTRADA
+========================================== */
+.zoom-in {
+    animation: zoomIn 1.2s ease forwards;
+}
+
+@keyframes zoomIn {
+    from {
+        opacity: 0;
+        transform: scale(.85);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.slide-up {
+    animation: slideUp 1.2s ease forwards;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(60px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==========================================
+   GLOW GERAL
+========================================== */
+@keyframes glowPulse {
+    0% {
+        opacity: .4;
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        opacity: .4;
+    }
+}
+
+/* ==========================================
+   UTILITÁRIOS PREMIUM
+========================================== */
+.glass {
+    background: rgba(255, 255, 255, .08);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, .1);
+}
+
+.text-gradient {
+    background: linear-gradient(135deg, #ff95bc, #ffd38c);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.shadow-pink {
+    box-shadow: 0 20px 60px rgba(255, 79, 143, .25);
+}
+
+/* ==========================================
+   RESPONSIVO TABLET
+========================================== */
+@media (max-width: 992px) {
+    .final-letter {
+        padding: 40px;
+    }
+    .highlight {
+        font-size: 1.4rem !important;
+    }
+}
+
+/* ==========================================
+   RESPONSIVO CELULAR
+========================================== */
+@media (max-width: 768px) {
+    #musicButton {
+        width: 58px;
+        height: 58px;
+        right: 15px;
+        bottom: 15px;
+    }
+    .final-letter {
+        padding: 30px 25px;
+        border-radius: 25px;
+    }
+    .final-letter p {
+        font-size: 1rem;
+    }
+    .highlight {
+        font-size: 1.2rem !important;
+    }
+    .final-content h1 {
+        margin-top: 30px;
+    }
+}
+
+/* ==========================================
+   RESPONSIVO CELULAR PEQUENO
+========================================== */
+@media (max-width: 480px) {
+    .final-letter {
+        padding: 25px 18px;
+    }
+    .final-content h3 {
+        font-size: 1.1rem;
+    }
+    .final-content small {
+        font-size: .75rem;
+    }
+}

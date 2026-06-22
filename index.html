@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Uma homenagem cinematográfica de aniversário para a Mamãe 🌸❤️" />
+    <title>Feliz Aniversário, Mamãe 🌸</title>
+
+    <!-- Fontes (usadas no CSS: Poppins e Great Vibes) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet"
+    />
+
+    <!-- Estilos -->
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+    <!-- ==========================================
+         LOADER CINEMATOGRÁFICO
+    ========================================== -->
+    <div id="loader">
+        <div class="loader-content">
+            <div class="loader-heart">❤️</div>
+            <h2>Preparando algo especial...</h2>
+        </div>
+    </div>
+
+    <!-- Camadas de efeito (preenchidas via JS) -->
+    <div id="petals-container" aria-hidden="true"></div>
+    <div id="particles-container" aria-hidden="true"></div>
+
+    <!-- Áudio de fundo (adicione assets/musica.mp3) -->
+    <audio id="bgMusic" loop>
+        <source src="assets/musica.mp3" type="audio/mpeg" />
+    </audio>
+
+    <!-- Botão de música -->
+    <button id="musicButton" aria-label="Tocar/pausar música">🎵</button>
+
+    <!-- ==========================================
+         SEÇÃO 1 — INTRO (máquina de escrever)
+    ========================================== -->
+    <section id="intro">
+        <div class="intro-overlay"></div>
+        <div class="intro-content">
+            <h1 id="typewriter"></h1>
+            <button id="startButton">Começar ❤️</button>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         SEÇÃO 2 — HERO
+    ========================================== -->
+    <section id="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>Feliz Aniversário</h1>
+            <h2>Mamãe</h2>
+            <p>
+                Hoje celebramos a mulher mais especial da minha vida. Que este dia
+                seja tão lindo e cheio de amor quanto você é. 🌸
+            </p>
+            <a href="#quem-e-voce" class="scroll-button">Veja minha homenagem ↓</a>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         SEÇÃO 3 — QUEM É VOCÊ
+    ========================================== -->
+    <section class="section pink" id="quem-e-voce">
+        <div class="container">
+            <h2>Quem é você para mim</h2>
+
+            <!-- Troque o src pela foto da mamãe -->
+            <img
+                class="featured-photo"
+                src="https://picsum.photos/seed/mamae/420/520"
+                alt="Foto da Mamãe"
+            />
+
+            <div class="message-block">
+                <p>Você é o meu primeiro lar e o meu maior porto seguro.</p>
+                <p>É colo nos dias difíceis e festa nos dias felizes.</p>
+                <p>É exemplo de força, fé e amor incondicional.</p>
+                <p>É a razão de muitos dos meus melhores sorrisos.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         SEÇÃO 4 — CONTADOR
+    ========================================== -->
+    <section class="section dark" id="contador">
+        <div class="container">
+            <h2>O tempo que você é minha mãe</h2>
+
+            <div class="counter-grid">
+                <div class="counter-card">
+                    <span id="years">0</span>
+                    <small>Anos</small>
+                </div>
+                <div class="counter-card">
+                    <span id="months">0</span>
+                    <small>Meses</small>
+                </div>
+                <div class="counter-card">
+                    <span id="days">0</span>
+                    <small>Dias</small>
+                </div>
+                <div class="counter-card">
+                    <span id="hours">0</span>
+                    <small>Horas</small>
+                </div>
+            </div>
+
+            <p class="counter-message">
+                E cada segundo desse tempo foi um presente para mim. ❤️
+            </p>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         SEÇÃO 5 — SLIDESHOW / GALERIA
+    ========================================== -->
+    <section class="section pink" id="galeria">
+        <div class="container">
+            <h2>Nossas lembranças</h2>
+
+            <div class="slideshow-container">
+                <div class="slide">
+                    <img src="https://picsum.photos/seed/lembranca1/1200/700" alt="Lembrança 1" />
+                    <div class="caption">Cada fotografia guarda uma lembrança.</div>
+                </div>
+                <div class="slide">
+                    <img src="https://picsum.photos/seed/lembranca2/1200/700" alt="Lembrança 2" />
+                    <div class="caption">Cada sorriso guarda uma história.</div>
+                </div>
+                <div class="slide">
+                    <img src="https://picsum.photos/seed/lembranca3/1200/700" alt="Lembrança 3" />
+                    <div class="caption">Cada abraço guarda amor.</div>
+                </div>
+                <div class="slide">
+                    <img src="https://picsum.photos/seed/lembranca4/1200/700" alt="Lembrança 4" />
+                    <div class="caption">Momentos que jamais esquecerei.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         SEÇÃO 6 — QUALIDADES
+    ========================================== -->
+    <section class="section" id="qualidades">
+        <div class="container">
+            <h2>Tudo o que admiro em você</h2>
+
+            <div class="cards">
+                <div class="card">
+                    <h3>💪 Sua força</h3>
+                    <p>Você nunca desistiu, mesmo quando tudo parecia difícil.</p>
+                </div>
+                <div class="card">
+                    <h3>🤍 Seu cuidado</h3>
+                    <p>Cuidou de mim com um carinho que não cabe em palavras.</p>
+                </div>
+                <div class="card">
+                    <h3>🌟 Seu exemplo</h3>
+                    <p>Me ensinou, pelo exemplo, o que é caráter e bondade.</p>
+                </div>
+                <div class="card">
+                    <h3>😄 Sua alegria</h3>
+                    <p>Seu sorriso ilumina qualquer ambiente e aquece o coração.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         SEÇÃO 7 — NOVO CAPÍTULO (carta)
+    ========================================== -->
+    <section class="section" id="novo-capitulo">
+        <div class="container">
+            <h2>Um novo capítulo</h2>
+
+            <div class="letter">
+                <p>Mamãe,</p>
+                <p>
+                    Hoje começa mais um ano da sua vida, e eu quero que ele seja o
+                    melhor de todos. Que você realize sonhos antigos e descubra
+                    novos motivos para sorrir.
+                </p>
+                <p>
+                    Obrigado por cada gesto, cada conselho e cada abraço que me fez
+                    a pessoa que sou hoje.
+                </p>
+                <h3>Que venham muitos anos felizes ✨</h3>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         SEÇÃO 8 — PROMESSA
+    ========================================== -->
+    <section class="section pink" id="promessa">
+        <div class="container">
+            <div class="promise-text">
+                <p>Prometo estar sempre ao seu lado.</p>
+                <p>Prometo retribuir todo o seu amor.</p>
+                <p>Prometo te fazer sorrir todos os dias.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         SEÇÃO 9 — FAMÍLIA
+    ========================================== -->
+    <section class="section" id="familia">
+        <div class="container">
+            <h2>Nossa família</h2>
+            <p>Você é a raiz de tudo o que somos.</p>
+            <p>O coração que nos mantém unidos.</p>
+            <p>O amor que nos faz seguir.</p>
+            <p>E a luz que nos guia sempre.</p>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         SEÇÃO 10 — CARTA FINAL (dispara o finale)
+    ========================================== -->
+    <section id="carta-final">
+        <div class="overlay"></div>
+        <div class="final-content">
+            <h2>Para você, Mamãe</h2>
+
+            <div class="final-letter">
+                <p>
+                    Existem amores que não cabem em palavras, e o meu por você é
+                    exatamente assim.
+                </p>
+                <p>
+                    Obrigado por cada abraço, cada conselho e cada vez que você
+                    acreditou em mim antes mesmo de eu acreditar.
+                </p>
+                <p>
+                    Que esse novo ano da sua vida seja repleto de saúde, paz e
+                    momentos tão lindos quanto você merece.
+                </p>
+                <p class="highlight">
+                    Eu te amo mais do que qualquer flor poderia expressar. 🌸❤️
+                </p>
+            </div>
+
+            <h3>Com todo o meu amor,</h3>
+            <h1>Seu filho</h1>
+            <small>Feliz Aniversário ❤️</small>
+        </div>
+    </section>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>
